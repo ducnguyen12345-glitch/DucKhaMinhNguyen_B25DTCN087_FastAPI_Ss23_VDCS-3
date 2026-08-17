@@ -1,0 +1,68 @@
+GET /health
+{
+  "status": "ok"
+}
+
+POST /auth/login
+{
+  "username": "admin01",
+  "password": "123456"
+}
+
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIs...",
+  "token_type": "bearer"
+}
+
+
+GET /users/me
+{
+  "username": "admin01",
+  "role": "admin",
+  "is_active": true
+}
+
+GET /resources => Admin sẽ thấy cả tài nguyên đã publish và chưa publish
+
+
+Đăng nhập:
+{
+  "username": "student01",
+  "password": "123456"
+}
+Authorize bằng token của student01
+GET /resources
+[
+  {
+    "id": 1,
+    "title": "JWT Authorization",
+    "description": "Tài liệu hướng dẫn giải mã JWT",
+    "url": "https://example.com/jwt.pdf",
+    "is_published": true,
+    "created_by": "admin01"
+  }
+]
+
+
+Dùng token student01
+{
+  "detail": "Admin permission required"
+}
+
+Kiểm tra tài khoản bị khóa
+Login:
+{
+  "username": "student02",
+  "password": "123456"
+}
+Kết quả: 403 Forbidden
+
+Kiểm tra Middleware
+Mỗi response sẽ có:
+X-Request-ID
+X-Process-Time
+
+X-Request-ID: 7c3e...
+X-Process-Time: 0.001234
+
+Terminal cũng in: 7c3e... | GET | /resources | 200 | 0.0012s
